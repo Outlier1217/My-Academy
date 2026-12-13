@@ -15,6 +15,10 @@ const NAV_ITEMS = [
   { label: "Mock Tests", href: "/mock-tests" },
   { label: "Projects", href: "/projects" },
   { label: "Courses", href: "/courses" },
+  {
+    label: "Mathematics",
+    href: "https://math.outlier.co.in/",
+  },
 ];
 
 type User = {
