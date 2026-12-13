@@ -73,15 +73,26 @@ export default function ContactUsForm() {
         Have a question or suggestion? Send us a message.
       </p>
 
-      <p className="mt-3 text-sm">
-        Email:{" "}
-        <a
-          className="underline underline-offset-4"
-          href="mailto:mustakaalam10@gmail.com"
-        >
-          mustakaalam10@gmail.com
-        </a>
-      </p>
+      <div className="mt-3 grid gap-2 text-sm">
+        <p>
+          Email:{" "}
+          <a
+            className="underline underline-offset-4"
+            href="mailto:mustakaalam10@gmail.com"
+          >
+            mustakaalam10@gmail.com
+          </a>
+        </p>
+        <p>
+          Official Email:{" "}
+          <a
+            className="underline underline-offset-4"
+            href="mailto:info@outlier.co.in"
+          >
+            info@outlier.co.in
+          </a>
+        </p>
+      </div>
 
       <form className="mt-5 grid gap-3" onSubmit={handleSubmit}>
         <label className="grid gap-1 text-sm">
