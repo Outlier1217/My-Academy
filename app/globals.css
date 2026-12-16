@@ -1548,6 +1548,42 @@ color: inherit; }
   transform: translateY(-1px);
 }
 
+.nav-donate-icon {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  gap: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--amber) 8%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--amber) 7%, transparent);
+}
+
+.donate-heart-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s ease;
+}
+
+.nav-donate-icon:hover .donate-heart-icon {
+  transform: scale(1.15);
+}
+
+.nav-donate-icon:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.mobile-nav-links > .mobile-donate-link {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  margin: 12px auto 4px;
+  border: 1px solid var(--amber);
+  border-radius: 50%;
+  justify-content: center;
+}
+
 .mobile-nav-links > .mobile-donate-link {
   color: var(--amber);
   font-weight: 650;
