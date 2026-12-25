@@ -21,6 +21,8 @@ const NAV_ITEMS = [
   },
 ];
 
+type MathNavLink = { id: string; title: string; url: string };
+
 type User = {
   id: string;
   name: string;
@@ -31,6 +33,8 @@ type User = {
 export default function Navbar() {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mathLinks, setMathLinks] = useState<MathNavLink[]>([]);
+  const [mathMenuOpen, setMathMenuOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [authChecked, setAuthChecked] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
