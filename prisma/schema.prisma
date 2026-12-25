@@ -221,3 +221,53 @@ model Donation {
 
   @@index([status, createdAt])
 }
+
+
+enum MathResourceType {
+  PDF
+  VIDEO
+  LINK
+}
+
+model MathTopic {
+  id          String         @id @default(cuid())
+  name        String         @db.VarChar(180)
+  slug        String         @unique @db.VarChar(200)
+  title       String         @db.VarChar(220)
+  description String         @db.Text
+  status      ContentStatus  @default(DRAFT)
+  sortOrder   Int            @default(0)
+  publishedAt DateTime?
+  resources   MathResource[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@index([status, sortOrder])
+}
+
+model MathResource {
+  id          String           @id @default(cuid())
+  topicId     String
+  type        MathResourceType
+  title       String           @db.VarChar(220)
+  url         String?          @db.VarChar(2048)
+  storageName String?          @db.VarChar(255)
+  sortOrder   Int              @default(0)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  topic       MathTopic        @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@index([topicId, sortOrder])
+}
+
+model MathNavLink {
+  id        String   @id @default(cuid())
+  title     String   @db.VarChar(100)
+  url       String   @db.VarChar(2048)
+  sortOrder Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+}
