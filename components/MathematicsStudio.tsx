@@ -3,14 +3,15 @@ import { useEffect,useState,type FormEvent } from "react";
 type Resource={type:"PDF"|"VIDEO"|"LINK";title:string;url:string;storageName?:string|null;sortOrder:number};
 type Topic={id:string;name:string;slug:string;title:string;description:string;status:"DRAFT"|"PUBLISHED"|"ARCHIVED";sortOrder:number;resources:Resource[]};
 type NavLink={id:string;title:string;url:string;sortOrder:number;isActive:boolean};
-const blank=()=>({name:"",slug:"",title:"",description:"",status:"DRAFT" as const,sortOrder:0,resources:[] as Resource[]});
+type Draft={name:string;slug:string;title:string;description:string;status:Topic["status"];sortOrder:number;resources:Resource[]};
+const blank=():Draft=>({name:"",slug:"",title:"",description:"",status:"DRAFT",sortOrder:0,resources:[]});
 const slugify=(s:string)=>s.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 export default function MathematicsStudio(){
  const [topics,setTopics]=useState<Topic[]>([]),[links,setLinks]=useState<NavLink[]>([]),[draft,setDraft]=useState(blank()),[editing,setEditing]=useState<string|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState(""),[navTitle,setNavTitle]=useState(""),[navUrl,setNavUrl]=useState(""),[navId,setNavId]=useState<string|null>(null);
  async function load(){const r=await fetch("/api/admin/mathematics",{cache:"no-store"});const d=await r.json();if(!r.ok)throw new Error(d.error||"Unable to load.");setTopics(d.topics);setLinks(d.links);}
  useEffect(()=>{void load().catch(e=>setError(e.message));},[]);
  function reset(){setDraft(blank());setEditing(null);}
- function patch<K extends keyof ReturnType<typeof blank>>(key:K,value:ReturnType<typeof blank>[K]){setDraft(p=>({...p,[key]:value}));}
+ function patch<K extends keyof Draft>(key:K,value:Draft[K]){setDraft(p=>({...p,[key]:value}));}
  function add(type:Resource["type"]){patch("resources",[...draft.resources,{type,title:"",url:"",storageName:null,sortOrder:draft.resources.length}]);}
  function change(i:number,p:Partial<Resource>){patch("resources",draft.resources.map((r,j)=>i===j?{...r,...p}:r));}
  async function upload(i:number,file?:File){if(!file)return;const fd=new FormData();fd.append("file",file);const r=await fetch("/api/admin/mathematics/upload",{method:"POST",body:fd});const d=await r.json();if(!r.ok)throw new Error(d.error||"Upload failed.");change(i,{url:d.url,storageName:d.storageName});}
