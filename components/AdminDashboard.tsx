@@ -9,6 +9,7 @@ import ContactMessagesPanel from "@/components/ContactMessagesPanel";
 import CourseReviewsAdminPanel from "@/components/CourseReviewsAdminPanel";
 import TestimonialsStudio from "@/components/TestimonialsStudio";
 import ProjectsStudio from "@/components/ProjectsStudio";
+import MathematicsStudio from "@/components/MathematicsStudio";
 
 
 type ContentType = "ARTICLE" | "BLOG" | "STORY" | "MOCK_TEST";
@@ -21,7 +22,8 @@ type Section =
   | "messages"
   | "reviews"
   | "testimonials"
-  | "projects";
+  | "projects"
+  | "mathematics";
 
 type Item = {
   id: string;
@@ -414,6 +416,13 @@ export default function AdminDashboard() {
 >
   Projects Studio
 </button>
+<button
+  type="button"
+  className={activeSection === "mathematics" ? "button button-primary" : "button button-secondary"}
+  onClick={() => setActiveSection("mathematics")}
+>
+  Mathematics Studio
+</button>
         </nav>
 
         <div className="admin-stats">
@@ -602,8 +611,10 @@ export default function AdminDashboard() {
             <CourseReviewsAdminPanel />
           ) : activeSection === "testimonials" ? (
             <TestimonialsStudio />
-          ) : (
+          ) : activeSection === "projects" ? (
             <ProjectsStudio />
+          ) : (
+            <MathematicsStudio />
           )}
 
         <p className="admin-footnote">
