@@ -43,6 +43,15 @@ export default function Navbar() {
 
   useEffect(() => {
     let active = true;
+    fetch("/api/mathematics/navigation", { cache: "no-store" })
+      .then((response) => response.json())
+      .then((data) => { if (active && Array.isArray(data.links)) setMathLinks(data.links); })
+      .catch(() => undefined);
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
 
     async function loadUser() {
       try {
@@ -146,11 +155,17 @@ export default function Navbar() {
         </Link>
 
         <div className="nav-links desktop-nav-links">
-          {NAV_ITEMS.map((item) => (
-            <Link key={item.href} href={item.href}>
-              {item.label}
-            </Link>
+          {NAV_ITEMS.filter((item) => item.label !== "Mathematics").map((item) => (
+            <Link key={item.href} href={item.href}>{item.label}</Link>
           ))}
+          <div className="math-nav-dropdown" onMouseEnter={() => setMathMenuOpen(true)} onMouseLeave={() => setMathMenuOpen(false)}>
+            <button type="button" className="math-nav-trigger" aria-expanded={mathMenuOpen} onClick={() => setMathMenuOpen((open) => !open)}>Mathematics <span aria-hidden="true">⌄</span></button>
+            {mathMenuOpen && <div className="math-nav-menu">
+              <Link href="/mathematics" onClick={() => setMathMenuOpen(false)}>Mathematics Resources ↗</Link>
+              <a href="https://math.outlier.co.in/" onClick={() => setMathMenuOpen(false)}>Mathematics 3D Lab ↗</a>
+              {mathLinks.map((link) => <a key={link.id} href={link.url} target={link.url.startsWith("http") ? "_blank" : undefined} rel={link.url.startsWith("http") ? "noopener noreferrer" : undefined}>{link.title} ↗</a>)}
+            </div>}
+          </div>
         </div>
 
 <div className="nav-actions">
@@ -256,17 +271,21 @@ export default function Navbar() {
         inert={!menuOpen}
       >
         <div className="mobile-nav-links">
-          {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              tabIndex={menuOpen ? 0 : -1}
-              onClick={closeMenu}
-            >
-              <span>{item.label}</span>
-              <span aria-hidden="true">↗</span>
+          {NAV_ITEMS.filter((item) => item.label !== "Mathematics").map((item) => (
+            <Link key={item.href} href={item.href} tabIndex={menuOpen ? 0 : -1} onClick={closeMenu}>
+              <span>{item.label}</span><span aria-hidden="true">↗</span>
             </Link>
           ))}
+          <div className="mobile-math-nav">
+            <button type="button" tabIndex={menuOpen ? 0 : -1} aria-expanded={mathMenuOpen} onClick={() => setMathMenuOpen((open) => !open)}>
+              <span>Mathematics</span><span aria-hidden="true">{mathMenuOpen ? "−" : "+"}</span>
+            </button>
+            {mathMenuOpen && <div className="mobile-math-submenu">
+              <Link href="/mathematics" tabIndex={menuOpen ? 0 : -1} onClick={closeMenu}>Mathematics Resources ↗</Link>
+              <a href="https://math.outlier.co.in/" tabIndex={menuOpen ? 0 : -1} onClick={closeMenu}>Mathematics 3D Lab ↗</a>
+              {mathLinks.map((link) => <a key={link.id} href={link.url} tabIndex={menuOpen ? 0 : -1} onClick={closeMenu}>{link.title} ↗</a>)}
+            </div>}
+          </div>
 
           <Link
   href="/donate"
